@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Engineering Blog Index</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#17171c;
+    --paper:#f5f4f0;
+    --card:#fffefb;
+    --line:#dedcd3;
+    --slate:#6f6e68;
+    --signal:#e8590c;
+    --signal-soft:#fdece1;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Newsreader",Georgia,serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    padding:0 24px;
+  }
+  .wrap{max-width:960px;margin:0 auto}
+
+  /* ---------- HERO ---------- */
+  header{padding:96px 0 56px;border-bottom:2px solid var(--ink)}
+  .eyebrow{
+    font-family:"JetBrains Mono",monospace;
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--signal);font-weight:500;margin-bottom:28px;
+  }
+  h1{
+    font-family:"Space Grotesk",sans-serif;
+    font-weight:700;
+    font-size:clamp(40px,8vw,82px);
+    line-height:0.98;
+    letter-spacing:-0.03em;
+    margin-bottom:28px;
+  }
+  .lede{
+    font-size:clamp(18px,2.4vw,22px);
+    max-width:60ch;color:#33333a;
+  }
+  .lede em{color:var(--signal);font-style:italic}
+  .meta{
+    font-family:"JetBrains Mono",monospace;
+    font-size:12.5px;color:var(--slate);
+    margin-top:36px;display:flex;flex-wrap:wrap;gap:8px 22px;
+    letter-spacing:.02em;
+  }
+  .meta span b{color:var(--ink);font-weight:700}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:64px 0 8px}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:34px;flex-wrap:wrap}
+  .sec-num{
+    font-family:"JetBrains Mono",monospace;
+    font-size:13px;color:var(--signal);font-weight:700;
+  }
+  .sec-head h2{
+    font-family:"Space Grotesk",sans-serif;
+    font-size:clamp(22px,3.4vw,30px);font-weight:600;
+    letter-spacing:-0.02em;
+  }
+  .sec-head .desc{
+    font-family:"JetBrains Mono",monospace;font-size:12px;
+    color:var(--slate);margin-left:auto;letter-spacing:.02em;
+  }
+
+  /* ---------- GRID + CARDS ---------- */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .card{
+    position:relative;display:flex;align-items:center;gap:18px;
+    background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:20px 22px;text-decoration:none;color:inherit;
+    transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+  }
+  .card .idx{
+    font-family:"JetBrains Mono",monospace;font-size:15px;font-weight:700;
+    color:var(--slate);min-width:32px;transition:color .18s ease;
+  }
+  .card .body{flex:1;min-width:0}
+  .card .name{
+    font-family:"Space Grotesk",sans-serif;font-weight:600;
+    font-size:18px;letter-spacing:-0.01em;line-height:1.2;
+  }
+  .card .dom{
+    font-family:"JetBrains Mono",monospace;font-size:11.5px;
+    color:var(--slate);margin-top:5px;white-space:nowrap;overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .card .arrow{
+    font-family:"Space Grotesk",sans-serif;font-size:20px;color:var(--line);
+    transition:transform .18s ease,color .18s ease;
+  }
+  .card:hover{
+    transform:translateY(-3px);border-color:var(--ink);
+    box-shadow:6px 6px 0 var(--ink);
+  }
+  .card:hover .idx{color:var(--signal)}
+  .card:hover .arrow{transform:translate(4px,-4px);color:var(--signal)}
+  .card:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    margin-top:72px;padding:40px 0 80px;border-top:2px solid var(--ink);
+    font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--slate);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;letter-spacing:.02em;
+  }
+  footer a{color:var(--signal);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+
+  @media(max-width:680px){
+    .grid{grid-template-columns:1fr}
+    header{padding:64px 0 40px}
+    .sec-head .desc{margin-left:0;flex-basis:100%}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{transition:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Curated&nbsp;·&nbsp;33 sources&nbsp;·&nbsp;always open</div>
+    <h1>The Engineering<br>Blog Index</h1>
+    <p class="lede">A reading list of where the best product and platform teams write down <em>how they actually build</em> — the outages, the rewrites, the scaling decisions, and the bets that paid off. Bookmark it; come back when you need a war story.</p>
+    <div class="meta">
+      <span><b>33</b> blogs</span>
+      <span><b>5</b> categories</span>
+      <span><b>∞</b> post-mortems</span>
+      <span>updated 2026</span>
+    </div>
+  </header>
+
+  <!-- 01 -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2>Foundations &amp; Cloud</h2>
+      <span class="desc">infra, research, planet-scale systems</span>
+    </div>
+    <div class="grid">
+      <a class="card" href="https://lnkd.in/e8tiSkEv" target="_blank" rel="noopener">
+        <span class="idx">01</span><div class="body"><div class="name">Engineering at Meta</div><div class="dom">engineering.fb.com</div></div><span class="arrow">→</span>
+      </a>
+      <a class="card" href="https://ai.googleblog.com/" target="_blank" rel="noopener">
+        <span class="idx">02</span><div class="body"><div class="name">Google Research</div><div class="dom">ai.googleblog.com</div></div><span class="arrow">→</span>
+      </a>
+      <a class="card" href="https://lnkd.in/enNviCF8" target="_blank" rel="noopener">
+        <span class="idx">03</span><div class="body"><div class="name">Google Cloud Blog</div><div class="dom">cloud.google.com/blog</div></div><span class="arrow">→</span>
+      </a>
+      <a class="card" href="https://lnkd.in/eEchKJif" target="_blank" rel="noopener">
+        <span class="idx">04</span><div class="body"><div class="name">AWS Architecture Blog</div><div class="dom">aws.amazon.com/blogs/architecture</div></div><span class="arrow">→</span>
+      </a>
+      <a class="card" href="https://lnkd.in/emXaQDaS" target="_blank" rel="noopener">
+        <span class="idx">05</span><div class="body"><div class="name">All Things Distributed</div><div class="dom">allthingsdistributed.com</div></div><span class="arrow">→</span>
+      </a>
+      <a class="card" href="https://lnkd.in/eXcBj37a" target="_blank" rel="noopener">
+        <span class="idx">17</span><div class="body"><div class="name">Databricks</div><div class="dom">databricks.com/blog</div></div><span class="arrow">→</span>
+      </a>
+      <a class="card" href="https://lnkd.in/etw_7_bN" target="_blank" rel="noopener">
+        <span class="idx">33</span><div class="body"><div class="name">Microsoft Tech Blogs</div><div class="dom">techcommunity.microsoft.com</div></div><span class="arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2>Social &amp; Content Platforms</h2>
+      <span class="desc">feeds, streaming, recommendation at scale</span>
+    </div>
+    <div class="grid">
+      <a class="card" href="https://lnkd.in/efPuR39b" target="_blank" rel="noopener">
+        <span class="idx">06</span><div class="body"><div class="name">Netflix Tech Blog</div><div class="dom">netflixtechblog.com</div></div><span class="arrow">→</span>
+      </a>
+      <a class="card" href="https://lnkd.in/ehaePQth" target="_blank" rel="noopener">
+        <span class="idx">07</span><div class="body"><div class="name">LinkedIn Engineering</div><div class="dom">linkedin.com/blog/engineering</div></div><span class="arrow">→</span>
+      </a>
+      <a class="card" href="https://lnkd.in/evMFNhEs" target="_blank" rel="noopener">
+        <span class="idx">12</span><div class="body"><div class="name">Twitter Engineering</div><div class="dom">blog.x.com/engineering</div></div><span class="arrow">→</span>
+      </a>
+      <a class="card" href="https://lnkd.in/esBTntjq" target="_blank" rel="noopener">
+        <span class="idx">10</span><div class="body"><div class="name">Pinterest Engineering</div><div class="dom">medium.com/pinterest-engineering</div></div><span class="arrow">→</span>
+      </a>
+      <a class="card" href="https://lnkd.in/e7Gag8m5" target="_blank" rel="noopener">
+        <span class="idx">16</span><div class="body"><div class="name">Instagram Engineering</div><div class="dom">instagram-engineering.com</div></div><span class="arrow">→</span>
+      </a>
+      <a class="card" href="https://lnkd.in/eJerVRQM" target="_blank" rel="noopener">
+        <span class="idx">14</span><div class="body"><div class="name">Spotify Engineering</div><div class="dom">engineering.atspotify.com</div></div><span class="arrow">→</span>
+      </a>
+      <a class="card" href="https://lnkd.in/evY4gpUA" target="_blank" rel="noopener">
+        <span class="idx">28</span><div class="body"><div class="name">Discord Engineering &amp; Design</div><div class="dom">discord.com/category/engineering</div></div><span class="arrow">→</span>
+      </a>
+      <a class="card" href="https://code.flickr.net/" target="_blank" rel="noopener">
+        <span class="idx">25</span><div class="body"><div class="name">Flickr Tech Blog</div><div class="dom">code.flickr.net</div></div><span class="arrow">→</span>
+      </a>
+      <a class="card" href="https://lnkd.in/em-WkhJd" target="_blank" rel="noopener">
+        <span class="idx">09</span><div class="body"><div class="name">Engineering at Quora</div><div class="dom">quoraengineering.quora.com</div></div><span class="arrow">→</span>
+      </a>
+      <a class="card" href="https://blog.hotstar.com/" target="_blank" rel="noopener">
+        <span class="idx">30</span><div class="body"><div class="name">Hotstar</div><div class="dom">blog.hotstar.com</div></div><span class="arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2>Marketplaces &amp; Commerce</h2>
+      <span class="desc">payments, inventory, trust &amp; checkout</span>
+    </div>
+    <div class="grid">
+      <a class="card" href="https://lnkd.in/evvnqQTj" target="_blank" rel="noopener">
+        <span class="idx">32</span><div class="body"><div class="name">Shopify Engineering</div><div class="dom">shopify.engineering</div></div><span class="arrow">→</span>
+      </a>
+      <a class="card" href="https://lnkd.in/eddzzKRt" target="_blank" rel="noopener">
+        <span class="idx">19</span><div class="body"><div class="name">Etsy Engineering</div><div class="dom">etsy.com/codeascraft</div></div><span class="arrow">→</span>
+      </a>
+      <a class="card" href="https://tech.ebayinc.com/" target="_blank" rel="noopener">
+        <span class="idx">24</span><div class="body"><div class="name">eBay Tech Blog</div><div class="dom">tech.ebayinc.com</div></div><span class="arrow">→</span>
+      </a>
+      <a class="card" href="https://lnkd.in/em6Svgyx" target="_blank" rel="noopener">
+        <span class="idx">23</span><div class="body"><div class="name">Stripe Engineering</div><div class="dom">stripe.com/blog/engineering</div></div><span class="arrow">→</span>
+      </a>
+      <a class="card" href="https://blog.booking.com/" target="_blank" rel="noopener">
+        <span class="idx">20</span><div class="body"><div class="name">Booking.com Tech Blog</div><div class="dom">blog.booking.com</div></div><span class="arrow">→</span>
+      </a>
+      <a class="card" href="https://lnkd.in/ehjuBE5J" target="_blank" rel="noopener">
+        <span class="idx">21</span><div class="body"><div class="name">Expedia Technology</div><div class="dom">medium.com/expedia-group-tech</div></div><span class="arrow">→</span>
+      </a>
+      <a class="card" href="https://lnkd.in/emGrJbGM" target="_blank" rel="noopener">
+        <span class="idx">22</span><div class="body"><div class="name">The Airbnb Tech Blog</div><div class="dom">medium.com/airbnb-engineering</div></div><span class="arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <h2>On-Demand &amp; Mobility</h2>
+      <span class="desc">maps, dispatch, real-time logistics</span>
+    </div>
+    <div class="grid">
+      <a class="card" href="https://eng.uber.com/" target="_blank" rel="noopener">
+        <span class="idx">08</span><div class="body"><div class="name">Uber Engineering</div><div class="dom">eng.uber.com</div></div><span class="arrow">→</span>
+      </a>
+      <a class="card" href="https://eng.lyft.com/" target="_blank" rel="noopener">
+        <span class="idx">11</span><div class="body"><div class="name">Lyft Engineering</div><div class="dom">eng.lyft.com</div></div><span class="arrow">→</span>
+      </a>
+      <a class="card" href="https://lnkd.in/e9gf3APD" target="_blank" rel="noopener">
+        <span class="idx">29</span><div class="body"><div class="name">Zomato</div><div class="dom">blog.zomato.com/category/technology</div></div><span class="arrow">→</span>
+      </a>
+      <a class="card" href="https://bytes.swiggy.com/" target="_blank" rel="noopener">
+        <span class="idx">31</span><div class="body"><div class="name">Swiggy Bytes</div><div class="dom">bytes.swiggy.com</div></div><span class="arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <h2>Dev Tools &amp; Productivity</h2>
+      <span class="desc">platforms engineers build on every day</span>
+    </div>
+    <div class="grid">
+      <a class="card" href="https://lnkd.in/eCADWt8x" target="_blank" rel="noopener">
+        <span class="idx">15</span><div class="body"><div class="name">GitHub Engineering</div><div class="dom">github.blog/engineering</div></div><span class="arrow">→</span>
+      </a>
+      <a class="card" href="https://dropbox.tech/" target="_blank" rel="noopener">
+        <span class="idx">13</span><div class="body"><div class="name">Dropbox Engineering</div><div class="dom">dropbox.tech</div></div><span class="arrow">→</span>
+      </a>
+      <a class="card" href="https://canvatechblog.com/" target="_blank" rel="noopener">
+        <span class="idx">18</span><div class="body"><div class="name">Canva Engineering</div><div class="dom">canvatechblog.com</div></div><span class="arrow">→</span>
+      </a>
+      <a class="card" href="https://lnkd.in/eRGZkBd4" target="_blank" rel="noopener">
+        <span class="idx">26</span><div class="body"><div class="name">HubSpot Product &amp; Eng</div><div class="dom">product.hubspot.com</div></div><span class="arrow">→</span>
+      </a>
+      <a class="card" href="https://lnkd.in/evgctQjh" target="_blank" rel="noopener">
+        <span class="idx">27</span><div class="body"><div class="name">Heroku Engineering</div><div class="dom">blog.heroku.com/engineering</div></div><span class="arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <span>The Engineering Blog Index — 33 places to learn how things are really built.</span>
+    <span>Links open in a new tab&nbsp;↗</span>
+  </footer>
+
+</div>
+</body>
+</html>
